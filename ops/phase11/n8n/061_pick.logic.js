@@ -3,7 +3,7 @@
 const list = ($input.first().json.list) || [];
 const stamp = new Date(Date.now() + 9 * 3600e3).toISOString().slice(5, 16).replace('T', ' ');
 const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-const MAX = 10;   // 058 한 번에 10건
+const MAX = 20;   // 058 한 번에 20건 (12-03 10→20)
 const since = new Date(Date.now() - 14 * 864e5).toISOString();   // 최근 14일 안에 들어온 물건만 (오래된 물건은 서류가 끝내 없는 경우가 많음)
 const blank = (v) => !v || !String(v).trim() || String(v).trim() === '정보 없음';
 // 래퍼 메뉴 글자만 들어간 가짜 서류(11-24 이전 크롤러)

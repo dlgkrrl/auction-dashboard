@@ -49,6 +49,7 @@ const hasTargets = ifElse({ version: 2.2, config: { name: "수집할 물건 있�
 
 const crawl = node({ type: "n8n-nodes-base.httpRequest", version: 4.2, config: {
   name: "크롤러 지정 물건 수집",
+  executeOnce: true,   // 12-03: 앞 노드가 물건 수만큼 항목을 넘겨 /crawl을 10번 동시에 부르던 문제 — 한 번만 부른다
   onError: "continueRegularOutput",
   parameters: { method: "POST", url: "http://auction-crawler:5001/crawl", sendBody: true, specifyBody: "json",
     jsonBody: expr("{{ JSON.stringify({ uids: $('대상 고르기').first().json.uids }) }}"), options: { timeout: 1800000 } } } });
@@ -78,7 +79,7 @@ const fetchItems = node({ type: "n8n-nodes-base.httpRequest", version: 4.2, conf
     authentication: "predefinedCredentialType", nodeCredentialType: "nocoDbApiToken",
     sendQuery: true, queryParameters: { parameters: [
       { name: "where", value: "(ai_reanalyze_status,like,대기%)" },
-      { name: "fields", value: ${J('Id,case_no,ai_reanalyze_status,' + DOCF)} },
+      { name: "fields", value: ${J('Id,case_no,ai_reanalyze_status,ai_risk,inherited_amount,gap_score,bid_strategy_text,' + DOCF)} },
       { name: "limit", value: "3" } ] }, options: {} },
   credentials: ${nocoCred} } });
 
