@@ -2,7 +2,7 @@
 // refetch_status: '대기 · …'(대시보드 요청) → 이번에 수집, '수집중 · …'(지난밤에 끝나지 못함) → 실패로 정리
 const list = ($input.first().json.list) || [];
 const stamp = new Date(Date.now() + 9 * 3600e3).toISOString().slice(5, 16).replace('T', ' ');
-const MAX = 10;   // 1건 1~2분 → 10건이면 03:00 010 전에 끝남
+const MAX = 20;   // 12-03: 10→20. 보통 1건 10초, OCR 걸리면 1~1.5분 → 20건 최악 30분(browserless 세션 30분) 안, 03:00 010 전에 끝남
 const uidOf = (u) => { const m = String(u || '').match(/\/view\/(\d+)|idx=(\d+)/); return m ? (m[1] || m[2]) : ''; };
 
 const marks = [];

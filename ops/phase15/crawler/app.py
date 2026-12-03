@@ -126,9 +126,9 @@ def _crawl():
         if max_items:
             max_items = int(max_items)
 
-        # 6단계(2026-11-17): 지정 물건만 다시 수집 — {"uids": ["1531874", ...]} (최대 15건)
+        # 6단계(2026-11-17): 지정 물건만 다시 수집 — {"uids": ["1531874", ...]} (최대 20건, 12-03 15→20)
         # 검색·목록·가격·용도·지역 필터를 건너뛰고 상세 페이지의 서류·실거래만 다시 받는다.
-        only_uids = [str(u).strip() for u in (data.get("uids") or []) if str(u).strip().isdigit()][:15]
+        only_uids = [str(u).strip() for u in (data.get("uids") or []) if str(u).strip().isdigit()][:20]
         if only_uids:
             max_appraisal_amt = None
             usage_scl = ""
