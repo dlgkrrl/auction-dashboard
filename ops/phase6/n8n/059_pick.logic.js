@@ -9,6 +9,8 @@ return list
     json: {
       Id: it.Id,
       case_no: it.case_no || '',
+      // GAP 점수 다시 계산용 이전 값 (결과 파싱에서 권리 점수만 바꿔 끼운다)
+      prev: { ai_risk: it.ai_risk, inherited_amount: it.inherited_amount, gap_score: it.gap_score, bid_strategy_text: it.bid_strategy_text },
       inputs: {
         doc_spec_text: doc(it.doc_spec_text),
         doc_survey_text: doc(it.doc_survey_text),

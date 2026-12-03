@@ -47,7 +47,8 @@ for (const t of targets) {
   patch.refetch_status = got.length
     ? `완료 · ${stamp} · 받음: ${got.join(', ')}${newly.length ? ` (새로 채움: ${newly.join(', ')})` : ' (새로 채운 서류 없음)'}`
     : `실패 · ${stamp} · 상세 페이지는 열렸지만 서류를 하나도 받지 못함`;
-  if (got.length) patch.ai_reanalyze_status = `대기 · ${stamp} 서류 재수집 뒤 자동`;   // 059가 10분 안에 권리분석
+  // 새로 채운 서류가 있을 때만 AI 재분석(059) — 받은 서류가 예전과 같으면 Dify 판단도 같으므로 다시 돌리지 않는다
+  if (newly.length) patch.ai_reanalyze_status = `대기 · ${stamp} 서류 재수집 뒤 자동(새 서류: ${newly.join(', ')})`;
   rows.push(patch);
 }
 return [{ json: { rows, summary } }];

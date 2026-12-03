@@ -78,7 +78,7 @@ const fetchItems = node({ type: "n8n-nodes-base.httpRequest", version: 4.2, conf
     authentication: "predefinedCredentialType", nodeCredentialType: "nocoDbApiToken",
     sendQuery: true, queryParameters: { parameters: [
       { name: "where", value: "(ai_reanalyze_status,like,대기%)" },
-      { name: "fields", value: ${J('Id,case_no,ai_reanalyze_status,' + DOCF)} },
+      { name: "fields", value: ${J('Id,case_no,ai_reanalyze_status,ai_risk,inherited_amount,gap_score,bid_strategy_text,' + DOCF)} },
       { name: "limit", value: "3" } ] }, options: {} },
   credentials: ${nocoCred} } });
 
